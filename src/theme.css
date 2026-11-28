@@ -3,6 +3,7 @@
   --brand:#0F6CBD; --brandhover:#115EA3; --onbrand:#FFFFFF; --tint:#EBF3FC; --bar:#0F548C;
   --shadow:0 2px 4px rgba(0,0,0,.10),0 0 2px rgba(0,0,0,.10);
   --hero:radial-gradient(60% 90% at 12% 0%,#CFE4FA 0%,rgba(207,228,250,0) 60%),radial-gradient(50% 80% at 95% 15%,#E4DBF6 0%,rgba(228,219,246,0) 60%),radial-gradient(60% 70% at 60% 110%,#CDEFEF 0%,rgba(205,239,239,0) 60%),#F7F9FC;
+  --totop-bg:rgba(142,195,248,.35); --totop-bg-hover:rgba(142,195,248,.6); --totop-fg:#0B3A66; --totop-border:rgba(15,108,189,.25);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -10,5 +11,6 @@
   --brand:#479EF5; --brandhover:#62ABF5; --onbrand:#06192B; --tint:#0C2A45; --bar:#141414;
   --shadow:0 2px 4px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.5);
   --hero:radial-gradient(60% 90% at 12% 0%,#12365C 0%,rgba(18,54,92,0) 60%),radial-gradient(50% 80% at 95% 15%,#2C1F4F 0%,rgba(44,31,79,0) 60%),radial-gradient(60% 70% at 60% 110%,#0E3B3D 0%,rgba(14,59,61,0) 60%),#101216;
+  --totop-bg:rgba(142,195,248,.22); --totop-bg-hover:rgba(142,195,248,.4); --totop-fg:#CFE4FA; --totop-border:rgba(142,195,248,.4);
   color-scheme: dark;
 }

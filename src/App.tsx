@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { certifications, education, experience, links, profile, projects, skills } from "./data";
 import { experienceLabel, jobDuration } from "./experience";
 import { useTheme } from "./useTheme";
@@ -11,21 +11,52 @@ const NAV: Array<[string, string]> = [
   ["contact", "Contact"],
 ];
 
+const SHOW_TOP_AFTER = 0.6; // show the back-to-top button after 60% of the page is scrolled
+
+function scrollToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+}
+
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const [openJob, setOpenJob] = useState<number | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setShowTop(max > 0 && window.scrollY / max > SHOW_TOP_AFTER);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
   const totalExperience = experienceLabel();
   const current = experience[0];
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" id="top">
         <div className="wrap">
-          <span className="brand">
+          <a
+            className="brand"
+            href="#top"
+            aria-label={`${profile.name}, go to top of page`}
+            onClick={(e: { preventDefault(): void }) => {
+              e.preventDefault();
+              setMenuOpen(false);
+              scrollToTop();
+            }}
+          >
             <span className="logo" aria-hidden="true">BP</span>
             <span className="brand-name">{profile.name}</span>
-          </span>
+          </a>
           <div className="bar-right">
             <nav id="site-nav" className={menuOpen ? "nav open" : "nav"} aria-label="Sections">
               {NAV.map(([id, label]) => (
@@ -60,6 +91,7 @@ export default function App() {
       </header>
 
       <main>
+        <div className="page-body">
         <section className="hero">
           <div className="wrap">
             <div className="hero-copy">
@@ -189,6 +221,25 @@ export default function App() {
               </div>
             </div>
           </section>
+        </div>
+
+        <div className="to-top-wrap">
+          <a
+            className={showTop ? "to-top visible" : "to-top"}
+            href="#top"
+            aria-label="Back to top"
+            aria-hidden={!showTop}
+            tabIndex={showTop ? 0 : -1}
+            onClick={(e: { preventDefault(): void }) => {
+              e.preventDefault();
+              scrollToTop();
+            }}
+          >
+            <svg width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </a>
+        </div>
         </div>
 
         <section id="contact" className="contact">
