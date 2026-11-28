@@ -14,6 +14,7 @@ const NAV: Array<[string, string]> = [
 export default function App() {
   const [theme, toggleTheme] = useTheme();
   const [openJob, setOpenJob] = useState<number | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const totalExperience = experienceLabel();
   const current = experience[0];
 
@@ -23,12 +24,14 @@ export default function App() {
         <div className="wrap">
           <span className="brand">
             <span className="logo" aria-hidden="true">BP</span>
-            {profile.name}
+            <span className="brand-name">{profile.name}</span>
           </span>
-          <nav className="nav" aria-label="Sections">
-            {NAV.map(([id, label]) => (
-              <a key={id} href={`#${id}`}>{label}</a>
-            ))}
+          <div className="bar-right">
+            <nav id="site-nav" className={menuOpen ? "nav open" : "nav"} aria-label="Sections">
+              {NAV.map(([id, label]) => (
+                <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>
+              ))}
+            </nav>
             <button
               type="button"
               className="toggle"
@@ -38,9 +41,21 @@ export default function App() {
               onClick={toggleTheme}
             >
               <span className="track" aria-hidden="true"><span className="knob" /></span>
-              {theme === "dark" ? "Dark" : "Light"} mode
+              <span className="toggle-text">{theme === "dark" ? "Dark" : "Light"} mode</span>
             </button>
-          </nav>
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="site-nav"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
