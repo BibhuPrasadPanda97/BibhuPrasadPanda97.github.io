@@ -13,8 +13,8 @@ export interface Project {
 // Optional contact links: leave empty to hide.
 export const links = {
   github: "https://github.com/BibhuPrasadPanda97",
-  linkedin: "",
-  email: "",
+  linkedin: "https://www.linkedin.com/in/bibhuprasadpanda97/",
+  email: "bibhuprasad619.bpl@gmail.com",
 };
 
 export const profile = {
