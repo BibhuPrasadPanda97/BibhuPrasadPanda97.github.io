@@ -1,0 +1,23 @@
+/* Backup design: "Showcase" (microsoft.com product-page style). Uses the shared theme variables. */
+.sc-hero{background:var(--hero)}
+.sc-bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px 0}
+.sc-bar strong{font-size:18px}
+.sc-headline{padding:clamp(48px,9vw,128px) 0 clamp(56px,9vw,120px);max-width:900px}
+.sc-headline h1{font-size:clamp(42px,8vw,96px);line-height:1.02;letter-spacing:-.03em}
+.sc-headline p.lead{margin:28px 0 32px;max-width:640px;font-size:clamp(17px,2vw,21px)}
+.sc-h2{font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-.02em;margin:0 0 28px}
+.sc-section{padding-top:96px}
+.sc-feature{flex:1 1 270px;overflow:hidden}
+.sc-feature .bar{height:6px}
+.sc-feature .body{padding:24px}
+.sc-feature ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.sc-project{flex:1 1 520px;overflow:hidden}
+.sc-project .art{height:120px;background:var(--hero)}
+.sc-project .body{padding:28px}
+.sc-project h3{font-size:24px;font-weight:600;margin-bottom:8px}
+.sc-project p{color:var(--muted);margin-bottom:18px}
+.sc-jobs{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.sc-job{flex:1 1 420px;border-top:3px solid var(--brand);padding:22px 24px}
+.sc-footer{margin-top:96px;background:var(--bar);color:#fff}
+.sc-footer .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between}
+.sc-footer a{color:#fff;display:block;margin-bottom:10px}
